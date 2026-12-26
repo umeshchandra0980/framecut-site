@@ -1,0 +1,21 @@
+# Framecut
+
+> Framecut is a free, local-first multi-track video editor with an on-device AI assistant and a built-in headless MCP server for AI agents. No account, no watermark, and zero footage uploads.
+
+## Key Facts
+- Product: Framecut (Local-first AI video editor & timeline studio)
+- Platforms: macOS (Apple silicon & Intel), Windows 10/11, Linux (x86_64), iOS, Android
+- Pricing: $0 to edit and export, no watermarks at any resolution
+- Privacy: Footage, captions, voice isolation, and default local AI prompts stay on disk
+- AI Agent Automation: Headless stdio MCP server (`framecut mcp`) exposing timeline edits with single-turn undo
+
+## Pages
+- [Home](https://umeshchandra0980.github.io/framecut-site/): Overview, interactive editor monitor, filmstrip showcase, zoomable tour, and early access.
+- [AI Video Editor](https://umeshchandra0980.github.io/framecut-site/ai-video-editor): Edit videos with plain-language prompts using local models (Ollama, llama.cpp, LM Studio) or optional BYOK cloud keys.
+- [MCP Video Agent Server](https://umeshchandra0980.github.io/framecut-site/mcp-video-agent): Connect Claude, Cursor, or custom AI agents to Framecut timelines over stdio MCP.
+- [Free Video Editor Without Watermark](https://umeshchandra0980.github.io/framecut-site/free-video-editor-no-watermark): Full-resolution 4K exports with zero watermarks, zero trials, and zero accounts.
+- [Offline Auto Captions & SRT Generator](https://umeshchandra0980.github.io/framecut-site/auto-captions): On-device English and multilingual caption transcription with word styling and SRT export.
+- [Local & Private Video Editor](https://umeshchandra0980.github.io/framecut-site/local-video-editor): Why keeping raw footage on disk beats cloud-upload editors.
+- [Compare Video Editors](https://umeshchandra0980.github.io/framecut-site/compare): Honest feature comparison of local-first editing versus cloud and watermarked editors.
+- [Features & Specs](https://umeshchandra0980.github.io/framecut-site/features): Complete multi-track, color, audio, effects, and automation breakdown.
+- [Roadmap](https://umeshchandra0980.github.io/framecut-site/roadmap): Shipped, beta, and upcoming milestones.

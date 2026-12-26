@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<script src="/__hatchable/config.js?v=3"></script><script src="/__hatchable/badge.js?v=3&b=1" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP Video Editing Server — Automate Timelines with AI Agents | Framecut</title>
+  <meta name="description" content="Connect Claude, Cursor, or any MCP-compatible AI agent directly to video timelines. Framecut exposes headless stdio MCP editing tools with full undo safety.">
+  <meta name="keywords" content="MCP video editor, AI agent video editing, Model Context Protocol video, Claude video editing MCP, automated video editing agent, headless video editor">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://umeshchandra0980.github.io/framecut-site/mcp-video-agent">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MCP Video Editing Server for AI Agents | Framecut">
+  <meta property="og:description" content="Anything the editor window does, an AI agent can do over stdio MCP—safely, locally, and undoably.">
+  <meta property="og:url" content="https://umeshchandra0980.github.io/framecut-site/mcp-video-agent">
+  <meta property="og:image" content="https://umeshchandra0980.github.io/framecut-site/assets/broll.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MCP Video Editing Server — Framecut">
+  <meta name="twitter:description" content="Automate cuts, titles, captions, and exports from AI agents using stdio MCP.">
+  <meta name="twitter:image" content="https://umeshchandra0980.github.io/framecut-site/assets/broll.webp">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=54df7f8faff1">
+  <link rel="manifest" href="/site.webmanifest?v=19d1f5826b2a">
+  <link rel="stylesheet" href="/theme.css?v=a321ba4379ce">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Framecut", "item": "https://umeshchandra0980.github.io/framecut-site/" },
+          { "@type": "ListItem", "position": 2, "name": "MCP Video Agent", "item": "https://umeshchandra0980.github.io/framecut-site/mcp-video-agent" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to automate video editing with an MCP AI agent",
+        "step": [
+          { "@type": "HowToStep", "name": "Start Framecut MCP server", "text": "Run framecut mcp or framecut mcp /path/to/project in your terminal to expose editing tools over stdio." },
+          { "@type": "HowToStep", "name": "Connect your MCP client", "text": "Register the command in Claude Desktop, Claude Code, Cursor, or any MCP-compatible agent runner." },
+          { "@type": "HowToStep", "name": "Review and undo safely", "text": "Open the project in the Framecut window to inspect cuts, tweak keyframes, or undo an agent turn in one click." }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="./"><img src="/favicon.svg?v=54df7f8faff1" alt="" width="28" height="28"><span>Framecut</span></a>
+      <div class="tc" aria-hidden="true"><span class="tc-dot"></span><span id="tc">00:00:00:00</span></div>
+      <nav class="nav-links" aria-label="Main">
+        <a href="./index.html#tour">Tour</a>
+        <a href="./ai-video-editor.html">AI Editor</a>
+        <a href="./mcp-video-agent.html" aria-current="page">MCP Agents</a>
+        <a href="./auto-captions.html">Captions</a>
+        <a href="./compare.html">Compare</a>
+      </nav>
+      <a class="btn btn-primary nav-cta" href="./index.html#download">Early Access</a>
+    </div>
+    <div class="ruler" aria-hidden="true"><div class="ruler-ticks"></div><div class="ruler-head" id="head"></div></div>
+  </header>
+
+  <main class="wrap" style="padding:72px 24px 96px;max-width:980px;">
+    <nav aria-label="Breadcrumb" style="font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-bottom:20px;">
+      <a href="./" style="text-decoration:none;">Framecut</a> / <span>MCP Video Agent Server</span>
+    </nav>
+    <p class="stage-badge"><i aria-hidden="true"></i>Model Context Protocol</p>
+    <h1 class="section-title" style="max-width:16ch;">Give AI agents a real <span class="sel">timeline</span>.</h1>
+    <p class="section-lede">Stop stitching brittle FFmpeg shell one-liners together. Framecut's built-in stdio MCP server lets any AI agent list projects, assemble tracks, trim pauses, place titles, generate captions, and export—using the exact same structured requests the desktop editor uses.</p>
+
+    <div class="way agent" style="margin-top:40px;">
+      <p class="who-tag">Quick Start · Headless CLI</p>
+      <h2 style="margin:0;font-family:var(--display);font-size:26px;">Launch over stdio in one command</h2>
+      <pre><code><span class="c"># Expose all Framecut projects to your MCP client</span>
+framecut mcp
+
+<span class="c"># Or scope safely to a single project folder</span>
+framecut mcp ~/Movies/LaunchDemo</code></pre>
+      <p style="margin:0;color:var(--ink-2);font-size:15px;">Every agent turn creates a clean undo step, so humans always stay in control when opening the project in the Framecut GUI.</p>
+    </div>
+
+    <div class="bento" style="padding:0;margin-top:32px;">
+      <article class="tile" data-reveal><div><h3>Built-in editing skills</h3><p>Automated captioning, pause removal, product demo assembly, motion graphics, and project initialization ready for agent workflows.</p></div></article>
+      <article class="tile" data-reveal><div><h3>Structured &amp; deterministic</h3><p>No fragile string-escaping bugs. Agents call typed timeline tools rather than guessing filtergraph flags.</p></div></article>
+    </div>
+
+    <section style="margin-top:60px;">
+      <h2 style="font-family:var(--display);font-size:clamp(26px,3.6vw,38px);margin:0 0 18px;letter-spacing:-0.03em;">Explore next</h2>
+      <div class="promise-grid" style="margin-top:16px;">
+        <a class="promise" href="./ai-video-editor.html" style="text-decoration:none;"><h3>AI Video Editor →</h3><p>Prompt-driven editing inside the visual timeline.</p></a>
+        <a class="promise" href="./local-video-editor.html" style="text-decoration:none;"><h3>Local-First Engine →</h3><p>Zero uploads with native hardware acceleration.</p></a>
+        <a class="promise" href="./auto-captions.html" style="text-decoration:none;"><h3>Auto Captions →</h3><p>Generate and style SRT subtitles offline.</p></a>
+        <a class="promise" href="./compare.html" style="text-decoration:none;"><h3>Compare Editors →</h3><p>Local-first MCP versus cloud SaaS tools.</p></a>
+      </div>
+    </section>
+
+    <div style="margin-top:52px;display:flex;flex-wrap:wrap;gap:12px;">
+      <a class="btn btn-primary" href="./index.html#download">Get Early Access</a>
+      <a class="btn btn-ghost" href="./">← Back home</a>
+    </div>
+  </main>
+
+  <footer class="foot"><div class="wrap legal" style="margin-top:0;">© 2026 Framecut Studio · <a href="./">Home</a> · <a href="./sitemap.xml">Sitemap</a></div></footer>
+  <script src="/app.js?v=5776ff169551" defer></script>
+<a id="hb-badge" href="https://hatchable.com/?utm_source=badge&amp;utm_medium=app&amp;utm_content=framecut-ai-video" target="_blank" rel="noopener" style="position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom, 0px));z-index:2147483000;display:inline-flex;align-items:center;gap:6px;font:600 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#f5efe2;background:#1f1b14;padding:7px 11px 7px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.14);text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25);"><svg width="14" height="14" viewBox="51 70 410 410" aria-hidden="true" style="display:block;flex:none"><path d="M 256 80 C 160 80, 110 220, 110 320 C 110 420, 180 470, 256 470 C 332 470, 402 420, 402 320 C 402 220, 352 80, 256 80 Z" fill="#f5b840"/><path d="M 115 280 L 180 320 L 240 260 L 290 310 L 340 250 L 398 305" fill="none" stroke="#1f1b14" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/></svg>Built on Hatchable</a></body>
+</html>

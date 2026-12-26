@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<script src="/__hatchable/config.js?v=3"></script><script src="/__hatchable/badge.js?v=3&b=1" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Framecut — Free Local-First Video Editor with an AI Assistant</title>
+  <meta name="description" content="Framecut is a free, local-first video editor for everyone. Cut on a multi-track timeline, explore 290+ looks and effects, or just describe the edit to an on-device AI assistant. No account, no watermark, no upload.">
+  <meta name="keywords" content="Framecut, free video editor, local-first video editor, AI video editor, multi-track timeline editor, no watermark video editor, private video editing software, macOS Windows Linux video editor">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://umeshchandra0980.github.io/framecut-site/">
+
+  <!-- Open Graph / Social SEO -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Framecut">
+  <meta property="og:title" content="Framecut — Every cut, in one free studio">
+  <meta property="og:description" content="A warm, fast, local-first video editor with 290+ effects, a multi-track timeline, and an assistant you can talk to. Zero accounts, zero watermarks.">
+  <meta property="og:url" content="https://umeshchandra0980.github.io/framecut-site/">
+  <meta property="og:image" content="https://umeshchandra0980.github.io/framecut-site/assets/hero.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Framecut video editor previewing a golden-hour coastal highway">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Framecut — Free Local-First Video Editor">
+  <meta name="twitter:description" content="Multi-track timeline, 290+ effects, and an on-device AI assistant. No account, no watermark, no upload.">
+  <meta name="twitter:image" content="https://umeshchandra0980.github.io/framecut-site/assets/hero.webp">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=54df7f8faff1">
+  <link rel="manifest" href="/site.webmanifest?v=19d1f5826b2a">
+  <link rel="preload" as="image" href="./assets/hero.webp?v=69bcdf11f63e" type="image/webp">
+  <link rel="preload" as="image" href="./assets/prop-razor.webp?v=671d12c3ee59" type="image/webp">
+  <link rel="stylesheet" href="/theme.css?v=a321ba4379ce">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Framecut",
+        "url": "https://umeshchandra0980.github.io/framecut-site/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Framecut",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "macOS, Windows, Linux, iOS, Android",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free, local-first multi-track video editor with 290+ effects, keyframe curves, local captions, and an on-device AI assistant."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Framecut really free with no watermark?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Exports leave Framecut clean at any resolution with zero watermarks, zero accounts, and zero paywalls." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do my videos ever get uploaded?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Never. Editing, captions, voice isolation, and local AI prompts all stay on your own device." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which devices will Framecut run on?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Framecut is built for macOS, Windows, Linux, iPhone, iPad, and Android from one shared native engine." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Sticky Navbar + Live Scroll Timecode & Timeline Ruler -->
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="./">
+        <img src="/favicon.svg?v=54df7f8faff1" alt="" width="28" height="28">
+        <span>Framecut</span>
+      </a>
+      <div class="tc" aria-hidden="true">
+        <span class="tc-dot"></span>
+        <span id="tc">00:00:00:00</span>
+      </div>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#tour">Tour</a>
+        <a href="#features">Features</a>
+        <a href="#assistant">Assistant</a>
+        <a href="./features.html">Specs</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary nav-cta" href="#download">Early Access</a>
+    </div>
+    <div class="ruler" aria-hidden="true">
+      <div class="ruler-ticks"></div>
+      <div class="ruler-head" id="head"></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ── HERO ───────────────────────────────────────────────────── -->
+    <section class="hero">
+      <div class="hero-mesh" aria-hidden="true"></div>
+
+      <!-- 4 Floating Studio Props (1 real generated 3D render + 3 crisp beveled studio SVG renders) -->
+      <div class="props" aria-hidden="true">
+        <span class="prop p-razor">
+          <img src="./assets/prop-razor.webp?v=671d12c3ee59" alt="" width="560" height="560" fetchpriority="high">
+        </span>
+
+        <span class="prop p-reel">
+          <svg viewBox="0 0 180 180" fill="none">
+            <defs>
+              <linearGradient id="reelRing" x1="20" y1="20" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f2f4f8"/><stop offset="0.5" stop-color="#c9ced8"/><stop offset="1" stop-color="#8b92a1"/>
+              </linearGradient>
+              <linearGradient id="reelAmber" x1="40" y1="30" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffd07b"/><stop offset="1" stop-color="#f39c22"/>
+              </linearGradient>
+              <filter id="pShadow1" x="-20%" y="-20%" width="150%" height="150%">
+                <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#101318" flood-opacity="0.16"/>
+              </filter>
+            </defs>
+            <g filter="url(#pShadow1)">
+              <path d="M128 118c18 10 24 30 38 38" stroke="#181c24" stroke-width="16" stroke-linecap="round"/>
+              <circle cx="88" cy="88" r="64" fill="url(#reelRing)" stroke="#fff" stroke-width="3"/>
+              <circle cx="88" cy="88" r="49" fill="url(#reelAmber)"/>
+              <circle cx="88" cy="54" r="11" fill="#181c24"/>
+              <circle cx="120" cy="78" r="11" fill="#181c24"/>
+              <circle cx="108" cy="116" r="11" fill="#181c24"/>
+              <circle cx="68" cy="116" r="11" fill="#181c24"/>
+              <circle cx="56" cy="78" r="11" fill="#181c24"/>
+              <circle cx="88" cy="88" r="12" fill="#f6f5f1" stroke="#181c24" stroke-width="3"/>
+            </g>
+          </svg>
+        </span>
+
+        <span class="prop p-clapper">
+          <svg viewBox="0 0 180 180" fill="none">
+            <defs>
+              <filter id="pShadow2" x="-20%" y="-20%" width="150%" height="150%">
+                <feDropShadow dx="0" dy="16" stdDeviation="13" flood-color="#101318" flood-opacity="0.16"/>
+              </filter>
+            </defs>
+            <g filter="url(#pShadow2)">
+              <rect x="26" y="72" width="128" height="84" rx="18" fill="#181c24"/>
+              <rect x="38" y="88" width="104" height="54" rx="9" fill="#232833"/>
+              <rect x="48" y="102" width="54" height="7" rx="3.5" fill="#5fd9a0"/>
+              <rect x="48" y="118" width="82" height="7" rx="3.5" fill="#3a4150"/>
+              <g transform="rotate(-14 30 66)">
+                <rect x="24" y="42" width="132" height="28" rx="8" fill="#181c24"/>
+                <path d="M44 42h16l-10 28H34l10-28zm32 0h16l-10 28H66l10-28zm32 0h16l-10 28H98l10-28zm32 0h12l-10 28h-12l10-28z" fill="#5fd9a0"/>
+              </g>
+            </g>
+          </svg>
+        </span>
+
+        <span class="prop p-play">
+          <svg viewBox="0 0 160 160" fill="none">
+            <defs>
+              <linearGradient id="playGrad" x1="25" y1="20" x2="135" y2="140" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6aeef7"/><stop offset="0.55" stop-color="#22c4d4"/><stop offset="1" stop-color="#0b8d9c"/>
+              </linearGradient>
+              <filter id="pShadow3" x="-20%" y="-20%" width="150%" height="150%">
+                <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0b8d9c" flood-opacity="0.28"/>
+              </filter>
+            </defs>
+            <g filter="url(#pShadow3)">
+              <rect x="18" y="18" width="124" height="124" rx="38" fill="url(#playGrad)"/>
+              <rect x="22" y="22" width="116" height="58" rx="30" fill="#fff" opacity="0.24"/>
+              <path d="M66 52l42 28-42 28V52z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </span>
+      </div>
+
+      <div class="wrap hero-in">
+        <p class="stage-badge"><i aria-hidden="true"></i>Beta 1.0 · Early Access</p>
+        <h1 class="hl">Every cut,<br>in one <span class="sel">free</span> studio.</h1>
+        <p class="lede">Framecut is a fast, local-first video editor with AI built in. Cut on a multi-track timeline, drop in looks and titles, or just describe the edit you want.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+            <span>Get Early Access</span>
+          </a>
+          <a class="btn btn-ghost" href="#tour">
+            <span>Take the 10-second tour</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Massive Hero Editor Monitor -->
+      <div class="wrap monitor-wrap" data-reveal>
+        <figure class="monitor">
+          <div class="mon-top">
+            <div class="mon-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span>pacific-coast-4k.fcut — Framecut</span>
+            <span style="color:#e4ff57;">● Local GPU</span>
+          </div>
+
+          <div class="mon-grid">
+            <div class="mon-side">
+              <div class="mon-label">Media Bin</div>
+              <div class="mon-thumb-grid">
+                <img class="active" src="./assets/hero.webp?v=69bcdf11f63e" data-mon-src="./assets/hero.webp" alt="Coast aerial">
+                <img src="./assets/broll.webp?v=1b66f562933e" data-mon-src="./assets/broll.webp" alt="Tokyo alley">
+                <img src="./assets/make-travel.webp?v=f013a1b590fd" data-mon-src="./assets/make-travel.webp" alt="Volcanic ridge">
+                <img src="./assets/make-music.webp?v=3cc5d419caa9" data-mon-src="./assets/make-music.webp" alt="Studio music">
+              </div>
+            </div>
+
+            <div class="mon-stage">
+              <div class="mon-screen">
+                <img id="monMainImg" src="./assets/hero.webp?v=69bcdf11f63e" alt="Framecut editor previewing a golden-hour coastal highway" width="1200" height="675" fetchpriority="high">
+                <div class="mon-caption-pill">Every frame stays <em>yours.</em></div>
+              </div>
+            </div>
+
+            <div class="mon-side right">
+              <div class="mon-label">Inspector</div>
+              <div class="mon-kv"><span>Resolution</span><span>3840 × 2160</span></div>
+              <div class="mon-kv"><span>Frame rate</span><span>24 fps</span></div>
+              <div class="mon-kv"><span>Color space</span><span>ACEScg</span></div>
+              <div class="mon-kv"><span>LUT</span><span>Coast Gold</span></div>
+              <div class="mon-kv"><span>Codec</span><span>AV1 10-bit</span></div>
+              <div class="mon-kv"><span>Watermark</span><span style="color:#5fd9a0;">None</span></div>
+            </div>
+          </div>
+
+          <div class="mon-tl" aria-hidden="true">
+            <div class="mon-lane">
+              <div class="mon-clip" style="left:2%;width:30%;background:#6b46c1;">Title · Golden Hour</div>
+              <div class="mon-clip" style="left:36%;width:48%;background:#2b6cb0;">Captions · Local ASR</div>
+            </div>
+            <div class="mon-lane">
+              <div class="mon-clip" style="left:0%;width:42%;background:#0e7490;">coast_4k.mov</div>
+              <div class="mon-clip" style="left:43%;width:31%;background:#0f766e;">tokyo_neon.mp4</div>
+              <div class="mon-clip" style="left:75%;width:24%;background:#b45309;">ridge_sunset.mov</div>
+            </div>
+            <div class="mon-lane">
+              <div class="mon-clip" style="left:0%;width:94%;background:repeating-linear-gradient(to right, rgba(228,255,87,0.7) 0 3px, transparent 3px 6px);"></div>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── 4 ALTERNATING BIG FACTS WITH SCULPTURAL ART ────────────── -->
+    <section class="wrap facts">
+      <div class="fact-row" data-reveal>
+        <div class="fact-text">
+          <h2 class="fact-title"><span class="fact" style="--c:var(--c-cyan)"><b data-count="294">294</b> effects and looks</span> ready to drop in</h2>
+          <p>Color LUTs, blurs, transitions, glow filters, and templates—all one click apart right inside the studio library.</p>
+        </div>
+        <div class="fact-art" aria-hidden="true">
+          <svg viewBox="0 0 420 360" fill="none">
+            <g transform="translate(210 185)">
+              <rect x="-80" y="-110" width="160" height="220" rx="22" transform="rotate(-22)" fill="#7cb8ff" fill-opacity="0.82" stroke="#fff" stroke-width="4"/>
+              <rect x="-80" y="-110" width="160" height="220" rx="22" transform="rotate(-11)" fill="#3fd3df" fill-opacity="0.86" stroke="#fff" stroke-width="4"/>
+              <rect x="-80" y="-110" width="160" height="220" rx="22" transform="rotate(0)" fill="#e4ff57" fill-opacity="0.88" stroke="#fff" stroke-width="4"/>
+              <rect x="-80" y="-110" width="160" height="220" rx="22" transform="rotate(11)" fill="#ffb547" fill-opacity="0.88" stroke="#fff" stroke-width="4"/>
+              <rect x="-80" y="-110" width="160" height="220" rx="22" transform="rotate(22)" fill="#ff7a52" fill-opacity="0.9" stroke="#fff" stroke-width="4"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="fact-row" data-reveal>
+        <div class="fact-text">
+          <h2 class="fact-title">Built for <span class="fact" style="--c:var(--c-amber)">macOS, Windows, Linux, iOS</span> and <span class="fact" style="--c:var(--c-amber)">Android</span></h2>
+          <p>Cut, trim, grade, and export at your desk or on your phone—from one shared, fast native engine.</p>
+        </div>
+        <div class="fact-art" aria-hidden="true">
+          <svg viewBox="0 0 440 340" fill="none">
+            <rect x="44" y="54" width="290" height="190" rx="18" fill="#181c24" stroke="#fff" stroke-width="4"/>
+            <rect x="58" y="68" width="262" height="130" rx="10" fill="#252b37"/>
+            <rect x="74" y="92" width="150" height="26" rx="6" fill="#3fd3df"/>
+            <rect x="232" y="92" width="72" height="26" rx="6" fill="#ffb547"/>
+            <rect x="74" y="128" width="230" height="22" rx="6" fill="#5fd9a0" opacity="0.85"/>
+            <rect x="74" y="158" width="180" height="18" rx="6" fill="#e4ff57" opacity="0.8"/>
+            <rect x="18" y="242" width="342" height="18" rx="9" fill="#d0d4dc"/>
+            <rect x="292" y="110" width="122" height="196" rx="22" fill="#181c24" stroke="#fff" stroke-width="4"/>
+            <rect x="304" y="128" width="98" height="140" rx="12" fill="#252b37"/>
+            <rect x="314" y="144" width="78" height="72" rx="8" fill="#ff7a52"/>
+            <rect x="314" y="226" width="78" height="14" rx="4" fill="#3fd3df"/>
+            <rect x="314" y="246" width="58" height="12" rx="4" fill="#e4ff57"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="fact-row" data-reveal>
+        <div class="fact-text">
+          <h2 class="fact-title">Exports with <span class="fact" style="--c:var(--c-coral)">no watermark</span></h2>
+          <p>Your video leaves Framecut exactly as you cut it—sharp 4K, clean audio, zero stamped logos.</p>
+        </div>
+        <div class="fact-art" aria-hidden="true">
+          <svg viewBox="0 0 420 340" fill="none">
+            <rect x="44" y="64" width="332" height="202" rx="24" fill="#fff" stroke="#101318" stroke-width="4"/>
+            <rect x="64" y="84" width="292" height="162" rx="14" fill="url(#cleanGrad)"/>
+            <defs>
+              <linearGradient id="cleanGrad" x1="64" y1="84" x2="356" y2="246" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fff0e8"/><stop offset="0.5" stop-color="#f6f5f1"/><stop offset="1" stop-color="#dff8f5"/>
+              </linearGradient>
+            </defs>
+            <circle cx="210" cy="165" r="46" fill="#ff7a52"/>
+            <path d="M190 166l14 14 28-30" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="132" y="282" width="156" height="14" rx="7" fill="#d9dce2"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="fact-row" data-reveal>
+        <div class="fact-text">
+          <h2 class="fact-title"><span class="fact" style="--c:var(--c-mint)">$0</span> to edit and export</h2>
+          <p>No trial countdown, no forced account, and no export paywall. Every resolution and effect is free.</p>
+        </div>
+        <div class="fact-art tag-hang" aria-hidden="true">
+          <svg viewBox="0 0 320 400" fill="none">
+            <path d="M160 12v62" stroke="#5fd9a0" stroke-width="6" stroke-linecap="round"/>
+            <path d="M100 94L160 44l60 50v250c0 16-14 30-30 30H130c-16 0-30-14-30-30V94z" fill="#fff" stroke="#101318" stroke-width="5"/>
+            <circle cx="160" cy="96" r="14" fill="#f6f5f1" stroke="#5fd9a0" stroke-width="5"/>
+            <text x="160" y="250" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="112" font-weight="800" fill="#101318">$0</text>
+            <rect x="118" y="294" width="84" height="12" rx="6" fill="#5fd9a0"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── INFINITE VERTICAL-PORTRAIT FILMSTRIP MARQUEE ──────────── -->
+    <section class="makes" aria-labelledby="makes-title">
+      <div class="wrap" data-reveal>
+        <h2 class="section-title" id="makes-title">One studio. <span class="muted">Every kind of video.</span></h2>
+      </div>
+
+      <div class="strip" data-reveal>
+        <div class="strip-row">
+          <figure class="frame"><img src="./assets/make-travel.webp?v=f013a1b590fd" alt="Travel vlog frame overlooking a misty volcanic bay at sunrise" width="600" height="800" loading="lazy"><figcaption>Travel vlogs</figcaption></figure>
+          <figure class="frame"><img src="./assets/make-product.webp?v=8ad7005cd5af" alt="Minimal product promo frame of wireless headphones" width="600" height="800" loading="lazy"><figcaption>Product promos</figcaption></figure>
+          <figure class="frame"><img src="./assets/make-tutorial.webp?v=48a7f2fc97f2" alt="Creator camera desk tutorial frame" width="600" height="800" loading="lazy"><figcaption>Tutorials</figcaption></figure>
+          <figure class="frame"><img src="./assets/make-music.webp?v=3cc5d419caa9" alt="Moody studio microphone music video frame" width="600" height="800" loading="lazy"><figcaption>Music videos</figcaption></figure>
+          <figure class="frame"><img src="./assets/make-family.webp?v=fdd635cf5c0a" alt="Golden-hour outdoor family moment" width="600" height="800" loading="lazy"><figcaption>Family moments</figcaption></figure>
+          <figure class="frame"><img src="./assets/make-gaming.webp?v=634daec3834d" alt="Glowing esports gaming highlight frame" width="600" height="800" loading="lazy"><figcaption>Gaming clips</figcaption></figure>
+          <!-- Seamless loop duplicate -->
+          <figure class="frame" aria-hidden="true"><img src="./assets/make-travel.webp?v=f013a1b590fd" alt="" width="600" height="800" loading="lazy"><figcaption>Travel vlogs</figcaption></figure>
+          <figure class="frame" aria-hidden="true"><img src="./assets/make-product.webp?v=8ad7005cd5af" alt="" width="600" height="800" loading="lazy"><figcaption>Product promos</figcaption></figure>
+          <figure class="frame" aria-hidden="true"><img src="./assets/make-tutorial.webp?v=48a7f2fc97f2" alt="" width="600" height="800" loading="lazy"><figcaption>Tutorials</figcaption></figure>
+          <figure class="frame" aria-hidden="true"><img src="./assets/make-music.webp?v=3cc5d419caa9" alt="" width="600" height="800" loading="lazy"><figcaption>Music videos</figcaption></figure>
+          <figure class="frame" aria-hidden="true"><img src="./assets/make-family.webp?v=fdd635cf5c0a" alt="" width="600" height="800" loading="lazy"><figcaption>Family moments</figcaption></figure>
+          <figure class="frame" aria-hidden="true"><img src="./assets/make-gaming.webp?v=634daec3834d" alt="" width="600" height="800" loading="lazy"><figcaption>Gaming clips</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 5-SPOT ZOOMABLE EDITOR TOUR ────────────────────────────── -->
+    <section class="wrap tour" id="tour">
+      <div class="tour-grid">
+        <div class="tour-intro" data-reveal>
+          <h2 class="section-title">Everything in one window. <span class="muted">Five places to know.</span></h2>
+        </div>
+
+        <div class="tour-shot" data-reveal>
+          <div class="tour-frame">
+            <div class="tour-zoom" id="tourZoom">
+              <img src="./assets/hero.webp?v=69bcdf11f63e" alt="Zoomable Framecut canvas with numbered tour hotspots" width="1200" height="675" loading="lazy">
+              <button type="button" class="spot active" data-step="0" aria-label="Zoom to Library" style="left:16%;top:26%">1</button>
+              <button type="button" class="spot" data-step="1" aria-label="Zoom to Preview" style="left:50%;top:36%">2</button>
+              <button type="button" class="spot" data-step="2" aria-label="Zoom to Inspector" style="left:84%;top:28%">3</button>
+              <button type="button" class="spot" data-step="3" aria-label="Zoom to Timeline" style="left:46%;top:82%">4</button>
+              <button type="button" class="spot" data-step="4" aria-label="Zoom to Assistant and Export" style="left:88%;top:12%">5</button>
+            </div>
+          </div>
+        </div>
+
+        <ol class="tour-steps" data-reveal>
+          <li class="active" data-step="0" data-zoom="16 26 1.8" tabindex="0"><span class="n">1</span><div><h3>The library</h3><p>Footage, sound, titles, stickers, LUTs, and transitions—one click apart and searchable.</p></div></li>
+          <li data-step="1" data-zoom="50 36 1.55" tabindex="0"><span class="n">2</span><div><h3>The preview</h3><p>Scrub 4K frames smoothly, toggle proxy speed, check safe guides, or grab a still.</p></div></li>
+          <li data-step="2" data-zoom="84 28 1.85" tabindex="0"><span class="n">3</span><div><h3>The inspector</h3><p>Color wheels, speed ramps, blend modes, masks, crop, and frame rate in one calm panel.</p></div></li>
+          <li data-step="3" data-zoom="46 82 1.75" tabindex="0"><span class="n">4</span><div><h3>The timeline</h3><p>Thumbnails, waveforms, snapping, compound clips, and undo history saved to disk.</p></div></li>
+          <li data-step="4" data-zoom="88 12 2.1" tabindex="0"><span class="n">5</span><div><h3>Assistant &amp; Export</h3><p>Ask for edits in plain words, review every cut, and export clean with zero watermarks.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ── SWEEPING MULTI-TRACK TIMELINE + 4 VISUAL BENTO TILES ──── -->
+    <section class="features" id="features">
+      <div class="wrap" data-reveal>
+        <h2 class="section-title">Start simple. <span class="muted">Go as far as you like.</span></h2>
+        <p class="section-lede">The same studio covers a quick social reel and a multi-track short film. Drop in clips, sound, and titles—everything moves together.</p>
+      </div>
+
+      <div class="mt" data-reveal>
+        <div class="mt-copy">
+          <h3>A real multi-track timeline</h3>
+          <p>Trim, split, and layer real footage thumbnails, titles, and music right where you want them.</p>
+        </div>
+        <div class="mt-tl" aria-hidden="true">
+          <span class="mt-lab">Text</span>
+          <div class="lane">
+            <span class="t-text" style="--l:4%;--w:18%">Golden hour</span>
+            <span class="t-text" style="--l:40%;--w:16%">Tokyo night</span>
+            <span class="t-text" style="--l:74%;--w:16%">Credits</span>
+          </div>
+          <span class="mt-lab">Main</span>
+          <div class="lane lane-vid">
+            <span class="t-vid" style="--l:0%;--w:28%;--img:url(./assets/make-travel.webp)"></span>
+            <span class="t-vid" style="--l:28.5%;--w:24%;--img:url(./assets/make-family.webp)"></span>
+            <span class="t-vid" style="--l:53%;--w:24%;--img:url(./assets/make-music.webp)"></span>
+            <span class="t-vid" style="--l:77.5%;--w:21%;--img:url(./assets/make-gaming.webp)"></span>
+          </div>
+          <span class="mt-lab">Audio</span>
+          <div class="lane">
+            <span class="t-aud" style="--l:0%;--w:60%"></span>
+            <span class="t-aud" style="--l:61%;--w:37%"></span>
+          </div>
+          <div class="ph-sweep"></div>
+        </div>
+      </div>
+
+      <div class="bento">
+        <article class="tile" data-reveal>
+          <div>
+            <h3>294 looks &amp; live grades</h3>
+            <p>Color LUTs, blurs, film grain, and reveals—tap a preset to preview right here.</p>
+          </div>
+          <div class="looks-box">
+            <img id="looksImg" src="./assets/broll.webp?v=1b66f562933e" alt="Nocturnal Tokyo alley showing live color looks" width="1200" height="675" loading="lazy">
+            <div class="looks-chips">
+              <button type="button" class="active" data-look="cinema">Cinema</button>
+              <button type="button" data-look="noir">Noir</button>
+              <button type="button" data-look="teal">Teal &amp; Lime</button>
+              <button type="button" data-look="warm">Warm 35mm</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tile" data-reveal>
+          <div>
+            <h3>Titles, stickers &amp; shapes</h3>
+            <p>OpenType headlines, animated captions, and crisp vector overlays right on the frame.</p>
+          </div>
+          <div class="type-collage" aria-hidden="true">
+            <span class="t1">Aa</span>
+            <span class="t2">golden hour</span>
+            <svg class="t3" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></svg>
+          </div>
+        </article>
+
+        <article class="tile" data-reveal>
+          <div>
+            <h3>Animate with keyframes</h3>
+            <p>Move, scale, and fade anything over time with silky bezier curves between keys.</p>
+          </div>
+          <svg class="curve-svg" viewBox="0 0 300 120" aria-hidden="true">
+            <path id="kcurve" d="M14 98 C 82 98, 92 22, 152 22 S 228 88, 286 28" fill="none" stroke="#101318" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M14 98 C 82 98, 92 22, 152 22 S 228 88, 286 28" fill="none" stroke="#00b4c4" stroke-width="2.4" stroke-dasharray="6 7" opacity="0.5" transform="translate(0 9)"/>
+            <rect x="8" y="92" width="12" height="12" rx="2" transform="rotate(45 14 98)" fill="#ffb547"/>
+            <rect x="146" y="16" width="12" height="12" rx="2" transform="rotate(45 152 22)" fill="#ffb547"/>
+            <rect x="280" y="22" width="12" height="12" rx="2" transform="rotate(45 286 28)" fill="#ffb547"/>
+            <circle r="7" fill="#fff" stroke="#101318" stroke-width="2.6">
+              <animateMotion dur="3.6s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1">
+                <mpath href="#kcurve"/>
+              </animateMotion>
+            </circle>
+          </svg>
+        </article>
+
+        <article class="tile" data-reveal>
+          <div>
+            <h3>Color wheels, speed &amp; crop</h3>
+            <p>Balance shadows and highlights, ramp speed curves, and reframe for every aspect ratio.</p>
+          </div>
+          <div class="dials" aria-hidden="true">
+            <span class="wheel"><i></i></span>
+            <div class="bars">
+              <label>Exposure<i style="--v:68%"></i></label>
+              <label>Contrast<i style="--v:52%"></i></label>
+              <label>Speed 1.5×<i style="--v:76%"></i></label>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── THE ONE DARK ROOM: FRAMECUT ASSISTANT ─────────────────── -->
+    <section class="assistant" id="assistant">
+      <div class="wrap assist-in">
+        <div data-reveal>
+          <h2 class="section-title">Say what you want. <span class="hi">Watch it happen.</span></h2>
+          <p class="section-lede">Describe the edit in plain language, and Framecut applies it straight to your timeline. Every move is a real edit—tweak it by hand or undo the whole turn in one click.</p>
+        </div>
+
+        <div class="chat" data-reveal>
+          <div class="chat-prompts">
+            <button type="button" class="chat-prompt-btn active" data-ai="golden">Trim &amp; title</button>
+            <button type="button" class="chat-prompt-btn" data-ai="captions">Auto captions</button>
+            <button type="button" class="chat-prompt-btn" data-ai="grade">Match &amp; export</button>
+          </div>
+
+          <div class="msg-you" id="chatUser">Trim the first two seconds, put “golden hour” on the opening shot, and fade the music out at the end.</div>
+
+          <div class="msg-ai">
+            <span class="who"><img src="/favicon.svg?v=54df7f8faff1" alt="" width="18" height="18" style="border-radius:4px;"> Framecut Assistant</span>
+            <ul id="chatList">
+              <li><b>Trimmed</b> 2.0s from the start of clip 1</li>
+              <li><b>Added title</b> “golden hour” from 00:00 to 00:04</li>
+              <li><b>Faded out</b> the soundtrack over the final 3s</li>
+            </ul>
+            <span class="undo-pill"><kbd>⌘</kbd><kbd>Z</kbd> undoes all three</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TWO WAYS IN ────────────────────────────────────────────── -->
+    <section class="wrap ways">
+      <div data-reveal>
+        <h2 class="section-title">Edit by hand, <span class="muted">or hand it to an agent.</span></h2>
+      </div>
+
+      <div class="ways-grid">
+        <article class="way" data-reveal>
+          <p class="who-tag">For people who edit</p>
+          <h3>Open it, drop footage in, cut.</h3>
+          <dl>
+            <div><dt>Account</dt><dd>None. Nothing to sign up for.</dd></div>
+            <div><dt>Upload</dt><dd>None. Footage stays on disk.</dd></div>
+            <div><dt>Watermark</dt><dd>None, at any resolution.</dd></div>
+          </dl>
+        </article>
+
+        <article class="way agent" data-reveal>
+          <p class="who-tag">For scripts &amp; AI agents</p>
+          <h3>Anything the window does, a script can do.</h3>
+          <pre><code><span class="c"># built-in MCP server</span>
+framecut mcp <span class="c">~/Movies/CoastProject</span></code></pre>
+          <p style="margin:0;color:var(--ink-2);font-size:15px;">External AI agents can open projects, apply edits, generate captions, and export through the exact same actions.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── PROMISES ───────────────────────────────────────────────── -->
+    <section class="wrap promises">
+      <div data-reveal>
+        <h2 class="section-title">Yours to keep, <span class="muted">with no strings.</span></h2>
+      </div>
+      <div class="promise-grid">
+        <div class="promise" data-reveal>
+          <div class="promise-icon" style="color:var(--cyan);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </div>
+          <h3>No account</h3>
+          <p>Download and start editing right away. Zero sign-ups.</p>
+        </div>
+        <div class="promise" data-reveal>
+          <div class="promise-icon" style="color:var(--c-coral);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>No watermark</h3>
+          <p>Exports leave Framecut clean at 1080p, 4K, or beyond.</p>
+        </div>
+        <div class="promise" data-reveal>
+          <div class="promise-icon" style="color:var(--c-mint);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>No paywall</h3>
+          <p>Every effect, color wheel, and export codec is free.</p>
+        </div>
+        <div class="promise" data-reveal>
+          <div class="promise-icon" style="color:var(--c-amber);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Private by default</h3>
+          <p>On-device captions, local AI, and zero footage uploads.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── DOWNLOAD & LIVE POSTGRES EARLY ACCESS ──────────────────── -->
+    <section class="download" id="download">
+      <div class="wrap">
+        <div style="text-align:center;" data-reveal>
+          <h2 class="section-title" style="margin:0 auto;">Get Framecut for your device.</h2>
+          <p class="section-lede" style="margin:18px auto 0;">One studio across macOS, Windows, Linux, iOS, and Android. Join the beta list to grab each signed drop first.</p>
+        </div>
+
+        <div class="platforms" data-reveal>
+          <a class="platform" href="#waitlist"><span class="kind">Disk image</span><span class="os">macOS</span><span class="detail">Apple silicon &amp; Intel</span><span class="get">Join beta →</span></a>
+          <a class="platform" href="#waitlist"><span class="kind">Installer</span><span class="os">Windows</span><span class="detail">64-bit, Win 10 &amp; 11</span><span class="get">Join beta →</span></a>
+          <a class="platform" href="#waitlist"><span class="kind">AppImage</span><span class="os">Linux</span><span class="detail">x86_64</span><span class="get">Join beta →</span></a>
+          <a class="platform" href="#waitlist"><span class="kind">App Store</span><span class="os">iOS</span><span class="detail">iPhone &amp; iPad</span><span class="get">Join beta →</span></a>
+          <a class="platform" href="#waitlist"><span class="kind">Google Play</span><span class="os">Android</span><span class="detail">Phones &amp; tablets</span><span class="get">Join beta →</span></a>
+        </div>
+
+        <div class="wl-wrap" id="waitlist" data-reveal>
+          <h3 style="margin:0;font-family:var(--display);font-size:24px;">Reserve your early-access invite</h3>
+          <form class="wl-form" id="wlForm">
+            <input class="wl-input" id="wlEmail" type="email" required placeholder="you@studio.com" autocomplete="email" aria-label="Email address">
+            <select class="wl-input" id="wlPlatform" style="flex:0 0 auto;" aria-label="Platform">
+              <option value="windows">Windows</option>
+              <option value="macos">macOS</option>
+              <option value="linux">Linux</option>
+              <option value="ios">iOS</option>
+              <option value="android">Android</option>
+            </select>
+            <button class="btn btn-primary" id="wlBtn" type="submit">Notify me</button>
+          </form>
+          <div class="wl-status" id="wlStatus" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ────────────────────────────────────────────────────── -->
+    <section class="wrap faq" id="faq">
+      <div data-reveal>
+        <h2 class="section-title">Questions, answered.</h2>
+      </div>
+      <div class="faq-list" data-reveal>
+        <details open>
+          <summary>Is Framecut really free with no watermark?</summary>
+          <p>Yes. Every export leaves Framecut clean at full resolution—no watermark, no forced account, and no export paywall.</p>
+        </details>
+        <details>
+          <summary>Do my videos get uploaded anywhere?</summary>
+          <p>No. Editing, captions, voice cleanup, and local AI assistant prompts run right on your device. Footage stays on your disk.</p>
+        </details>
+        <details>
+          <summary>Which devices does Framecut support?</summary>
+          <p>macOS (Apple silicon &amp; Intel), Windows 10 and 11, Linux x86_64, iPhone, iPad, and Android—built on one shared native core.</p>
+        </details>
+        <details>
+          <summary>Can AI agents edit my timelines too?</summary>
+          <p>Yes. Framecut ships with a built-in stdio MCP server so scripts and coding agents can apply real undoable timeline edits.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ── SEO TOPIC CLUSTER HUB ──────────────────────────────────── -->
+    <section class="wrap" style="padding:40px 24px 20px;" aria-labelledby="guides-title">
+      <div data-reveal>
+        <h2 class="section-title" id="guides-title" style="font-size:clamp(30px,4vw,46px);">Explore Framecut <span class="muted">workflows.</span></h2>
+      </div>
+      <div class="promise-grid" style="margin-top:28px;" data-reveal>
+        <a class="promise" href="./ai-video-editor.html" style="text-decoration:none;"><h3>AI Video Editor →</h3><p>Prompt-based local editing with single-turn undo.</p></a>
+        <a class="promise" href="./mcp-video-agent.html" style="text-decoration:none;"><h3>MCP Video Agents →</h3><p>Automate timelines from Claude, Cursor, or scripts.</p></a>
+        <a class="promise" href="./auto-captions.html" style="text-decoration:none;"><h3>Offline Captions →</h3><p>Local transcription, word styling, and SRT export.</p></a>
+        <a class="promise" href="./free-video-editor-no-watermark.html" style="text-decoration:none;"><h3>No Watermark →</h3><p>Clean 4K exports with zero paywalls or logins.</p></a>
+      </div>
+    </section>
+
+    <!-- ── FINAL CALL ─────────────────────────────────────────────── -->
+    <section class="final">
+      <div class="wrap" data-reveal>
+        <h2>Your next video<br>starts here.</h2>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#download">Get Framecut</a>
+          <a class="btn btn-ghost" href="./features.html">Explore all features</a>
+        </div>
+        <div class="diorama">
+          <img src="./assets/hero.webp?v=69bcdf11f63e" alt="Wide golden-hour coastal highway frame ready for final export" width="1200" height="675" loading="lazy" style="mix-blend-mode:normal;box-shadow:var(--shadow-lg);">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div>
+        <a class="brand" href="./">
+          <img src="/favicon.svg?v=54df7f8faff1" alt="" width="24" height="24">
+          <span>Framecut</span>
+        </a>
+        <p style="max-width:34ch;margin:12px 0 0;">Free, local-first video editor for everyone to create anything.</p>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h4>Product</h4>
+          <a href="#tour">Tour</a>
+          <a href="./features.html">Features</a>
+          <a href="#assistant">Assistant</a>
+          <a href="#download">Download</a>
+        </div>
+        <div>
+          <h4>Guides</h4>
+          <a href="./ai-video-editor.html">AI Video Editor</a>
+          <a href="./mcp-video-agent.html">MCP Video Agents</a>
+          <a href="./free-video-editor-no-watermark.html">No Watermark</a>
+          <a href="./auto-captions.html">Auto Captions</a>
+          <a href="./local-video-editor.html">Local &amp; Offline</a>
+          <a href="./compare.html">Compare Editors</a>
+        </div>
+        <div>
+          <h4>More</h4>
+          <a href="./roadmap.html">Roadmap</a>
+          <a href="#faq">FAQ</a>
+          <a href="./sitemap.xml">Sitemap</a>
+          <a href="./llms.txt">llms.txt</a>
+          <a href="./robots.txt">Robots.txt</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap legal">© 2026 Framecut Studio. Zero tracking cookies.</div>
+  </footer>
+
+  <!-- Floating bottom-right sticky CTA -->
+  <a class="float-cta" id="floatCta" href="#download" aria-label="Get Framecut">
+    <img src="/favicon.svg?v=54df7f8faff1" alt="" width="22" height="22">
+    <span>Framecut is free. <b>Early Access</b></span>
+  </a>
+
+  <script src="/app.js?v=5776ff169551" defer></script>
+<a id="hb-badge" href="https://hatchable.com/?utm_source=badge&amp;utm_medium=app&amp;utm_content=framecut-ai-video" target="_blank" rel="noopener" style="position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom, 0px));z-index:2147483000;display:inline-flex;align-items:center;gap:6px;font:600 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#f5efe2;background:#1f1b14;padding:7px 11px 7px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.14);text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25);"><svg width="14" height="14" viewBox="51 70 410 410" aria-hidden="true" style="display:block;flex:none"><path d="M 256 80 C 160 80, 110 220, 110 320 C 110 420, 180 470, 256 470 C 332 470, 402 420, 402 320 C 402 220, 352 80, 256 80 Z" fill="#f5b840"/><path d="M 115 280 L 180 320 L 240 260 L 290 310 L 340 250 L 398 305" fill="none" stroke="#1f1b14" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/></svg>Built on Hatchable</a></body>
+</html>
