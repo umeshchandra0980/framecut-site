@@ -1,19 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Features — Framecut Local-First Video Editor</title>
-  <meta name="description" content="Explore every tool inside Framecut: multi-track timeline, 294 effects and LUTs, keyframe curves, local captions, voice cleanup, and built-in MCP automation.">
-  <link rel="canonical" href="https://umeshchandra0980.github.io/framecut-site/features">
+  <title>Features &amp; Technical Specifications — Framecut Video Editor</title>
+  <meta name="description" content="Explore every tool inside Framecut: multi-track timeline, 294 effects and LUTs, keyframe curves, local Parakeet/Whisper captions, voice cleanup, on-device ML, and built-in stdio MCP automation.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://umeshchandra0980.github.io/framecut-site/features.html">
   <meta name="theme-color" content="#f6f5f1">
   <meta name="color-scheme" content="light">
-  <meta property="og:title" content="Features — Framecut">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Framecut">
+  <meta property="og:title" content="Features &amp; Specs — Framecut Local-First Video Editor">
+  <meta property="og:description" content="Multi-track timeline, 294 effects, .cube LUTs, offline captions, voice isolation, and built-in MCP agent server.">
+  <meta property="og:url" content="https://umeshchandra0980.github.io/framecut-site/features.html">
   <meta property="og:image" content="https://umeshchandra0980.github.io/framecut-site/assets/hero.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Features &amp; Specs — Framecut">
+  <meta name="twitter:image" content="https://umeshchandra0980.github.io/framecut-site/assets/hero.webp">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="manifest" href="./site.webmanifest">
   <link rel="stylesheet" href="./theme.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Framecut", "item": "https://umeshchandra0980.github.io/framecut-site/" },
+      { "@type": "ListItem", "position": 2, "name": "Features", "item": "https://umeshchandra0980.github.io/framecut-site/features.html" }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="nav">
@@ -23,9 +40,9 @@
       <nav class="nav-links" aria-label="Main">
         <a href="./index.html#tour">Tour</a>
         <a href="./features.html" aria-current="page">Features</a>
-        <a href="./index.html#assistant">Assistant</a>
+        <a href="./mcp-video-agent.html">MCP Agents</a>
         <a href="./roadmap.html">Roadmap</a>
-        <a href="./index.html#faq">FAQ</a>
+        <a href="./compare.html">Compare</a>
       </nav>
       <a class="btn btn-primary nav-cta" href="./index.html#download">Early Access</a>
     </div>
@@ -33,24 +50,30 @@
   </header>
 
   <main class="wrap" style="padding:72px 24px 96px;">
+    <nav aria-label="Breadcrumb" style="font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-bottom:20px;">
+      <a href="./" style="text-decoration:none;">Framecut</a> / <span>Features</span>
+    </nav>
     <p class="stage-badge"><i aria-hidden="true"></i>Full Specifications</p>
     <h1 class="section-title" style="max-width:14ch;">Every tool inside Framecut.</h1>
-    <p class="section-lede">Built for fast everyday cuts and deep multi-track grading—with zero cloud lock-in.</p>
+    <p class="section-lede">Built for fast everyday cuts and deep multi-track finishing—across desktop and mobile with zero cloud lock-in or export watermarks.</p>
 
     <div class="bento" style="padding:0;margin-top:48px;">
-      <article class="tile" data-reveal><div><h3>Multi-track timeline</h3><p>Split, trim, close gaps, nest compound clips, use proxies for heavy 4K footage, and keep undo history right in the project file.</p></div></article>
-      <article class="tile" data-reveal><div><h3>294 effects &amp; .cube LUTs</h3><p>Color wheels, HSL, tone curves, adjustment layers, film grain, blurs, chroma key, masks, and skin-tone preservation.</p></div></article>
-      <article class="tile" data-reveal><div><h3>Local captions &amp; audio</h3><p>Transcribe English and 100+ languages offline, style word highlights, isolate voice, normalize loudness, and export SRT.</p></div></article>
-      <article class="tile" data-reveal><div><h3>On-device AI &amp; MCP</h3><p>Edit by plain-language prompt using local models (Ollama, LM Studio) or automate timelines headless via stdio MCP.</p></div></article>
+      <article class="tile" data-reveal><div><h3>Multi-track timeline</h3><p>Video, audio, text, and adjustment tracks. Split, trim, close gaps, freeze frames, reverse, nest compound clips, cut 4K via proxy, and keep full undo history saved inside the project file.</p></div></article>
+      <article class="tile" data-reveal><div><h3>294 effects &amp; .cube LUTs</h3><p>Color wheels, HSL sliders, tone curves, adjustment layers, 229 transitions, 13 blend modes, particles, blurs, chroma key, pen/brush masks, track mattes, and skin-tone protection.</p></div></article>
+      <article class="tile" data-reveal><div><h3>Offline captions &amp; sound</h3><p>Transcribe English with Parakeet or 100+ languages with Whisper offline, style active words, translate, export SRT, isolate voices, normalize loudness, and place beat markers.</p></div></article>
+      <article class="tile" data-reveal><div><h3>On-device AI &amp; MCP server</h3><p>Background removal, object erase, stabilization, optical flow slow motion, local Ollama/LM Studio assistant with visual frame checks, and headless stdio MCP editing for external agents.</p></div></article>
+      <article class="tile" data-reveal><div><h3>Broad codec &amp; format support</h3><p>Open and export MP4, MOV, MKV, WebM, AVI, and MPEG-TS with H.264, HEVC, AV1, VP9, VP8, ProRes, AAC, Opus, FLAC, ALAC, MP3, Vorbis, AC-3, PNG, JPEG, WebP, and GIF.</p></div></article>
+      <article class="tile" data-reveal><div><h3>Tracking, speed &amp; 3D space</h3><p>Speed ramps with editable curves, multi-keyframe editing, face/body/hand/camera tracking, 3D clip planes with orbiting camera, and motion blur.</p></div></article>
     </div>
 
-    <div style="margin-top:52px;">
+    <div style="margin-top:52px;display:flex;flex-wrap:wrap;gap:12px;">
       <a class="btn btn-primary" href="./index.html#download">Get Early Access</a>
-      <a class="btn btn-ghost" href="./" style="margin-left:10px;">← Back home</a>
+      <a class="btn btn-ghost" href="./mcp-video-agent.html">MCP Agent Guide →</a>
+      <a class="btn btn-ghost" href="./">← Back home</a>
     </div>
   </main>
 
-  <footer class="foot"><div class="wrap legal" style="margin-top:0;">© 2026 Framecut Studio · <a href="./">Home</a> · <a href="./roadmap.html">Roadmap</a></div></footer>
+  <footer class="foot"><div class="wrap legal" style="margin-top:0;">© 2026 Framecut Studio · <a href="./">Home</a> · <a href="./roadmap.html">Roadmap</a> · <a href="./sitemap.xml">Sitemap</a></div></footer>
   <script src="./app.js" defer></script>
-<a id="hb-badge" href="https://hatchable.com/?utm_source=badge&amp;utm_medium=app&amp;utm_content=framecut-ai-video" target="_blank" rel="noopener" style="position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom, 0px));z-index:2147483000;display:inline-flex;align-items:center;gap:6px;font:600 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#f5efe2;background:#1f1b14;padding:7px 11px 7px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.14);text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25);"><svg width="14" height="14" viewBox="51 70 410 410" aria-hidden="true" style="display:block;flex:none"><path d="M 256 80 C 160 80, 110 220, 110 320 C 110 420, 180 470, 256 470 C 332 470, 402 420, 402 320 C 402 220, 352 80, 256 80 Z" fill="#f5b840"/><path d="M 115 280 L 180 320 L 240 260 L 290 310 L 340 250 L 398 305" fill="none" stroke="#1f1b14" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/></svg>Built on Hatchable</a></body>
+</body>
 </html>

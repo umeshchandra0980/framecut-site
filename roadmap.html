@@ -1,17 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Roadmap — Framecut</title>
-  <meta name="description" content="Public product roadmap for Framecut: shipped milestones, beta features, and what comes next.">
-  <link rel="canonical" href="https://umeshchandra0980.github.io/framecut-site/roadmap">
+  <title>Roadmap — Shipped, Beta &amp; Upcoming Milestones | Framecut</title>
+  <meta name="description" content="Public product roadmap for Framecut: core timeline and codecs shipped, local AI assistant and MCP server in beta, plus upcoming multi-cam sync, mic recording, and music stem separation.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://umeshchandra0980.github.io/framecut-site/roadmap.html">
   <meta name="theme-color" content="#f6f5f1">
   <meta name="color-scheme" content="light">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Framecut">
+  <meta property="og:title" content="Roadmap — Framecut Local-First Video Editor">
+  <meta property="og:description" content="Track shipped milestones, active beta capabilities, and planned releases for Framecut.">
+  <meta property="og:url" content="https://umeshchandra0980.github.io/framecut-site/roadmap.html">
+  <meta property="og:image" content="https://umeshchandra0980.github.io/framecut-site/assets/hero.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Roadmap — Framecut">
+  <meta name="twitter:image" content="https://umeshchandra0980.github.io/framecut-site/assets/hero.webp">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="manifest" href="./site.webmanifest">
   <link rel="stylesheet" href="./theme.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Framecut", "item": "https://umeshchandra0980.github.io/framecut-site/" },
+      { "@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://umeshchandra0980.github.io/framecut-site/roadmap.html" }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="nav">
@@ -21,9 +40,9 @@
       <nav class="nav-links" aria-label="Main">
         <a href="./index.html#tour">Tour</a>
         <a href="./features.html">Features</a>
-        <a href="./index.html#assistant">Assistant</a>
+        <a href="./mcp-video-agent.html">MCP Agents</a>
         <a href="./roadmap.html" aria-current="page">Roadmap</a>
-        <a href="./index.html#faq">FAQ</a>
+        <a href="./compare.html">Compare</a>
       </nav>
       <a class="btn btn-primary nav-cta" href="./index.html#download">Early Access</a>
     </div>
@@ -31,24 +50,28 @@
   </header>
 
   <main class="wrap" style="padding:72px 24px 96px;">
+    <nav aria-label="Breadcrumb" style="font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-bottom:20px;">
+      <a href="./" style="text-decoration:none;">Framecut</a> / <span>Roadmap</span>
+    </nav>
     <p class="stage-badge"><i aria-hidden="true"></i>Public Roadmap</p>
     <h1 class="section-title" style="max-width:14ch;">What's built. <span class="muted">What's next.</span></h1>
-    <p class="section-lede">Clear milestones across desktop, mobile, and local AI automation.</p>
+    <p class="section-lede">Transparent milestones across desktop, mobile, codecs, and local AI automation so creators always know what works today and what ships next.</p>
 
     <div class="promise-grid" style="margin-top:48px;">
-      <article class="promise" data-reveal><h3>Core Timeline</h3><p>Multi-track video/audio/text editing, persistent undo, proxies, and clean watermark-free exports.</p></article>
-      <article class="promise" data-reveal><h3>Looks &amp; Motion</h3><p>294 effects, .cube LUTs, keyframe bezier curves, blend modes, and animated titles.</p></article>
-      <article class="promise" data-reveal><h3>AI &amp; MCP (Beta)</h3><p>Local Ollama/LM Studio assistant with frame inspection and headless stdio MCP editing.</p></article>
-      <article class="promise" data-reveal><h3>Coming Next</h3><p>Direct mic recording, full music stem separation, multi-camera sync, and scene cut detection.</p></article>
+      <article class="promise" data-reveal><h3>Core Timeline (Shipped)</h3><p>Multi-track video, audio, and text editing, compound clips, persistent undo, proxies, and clean watermark-free exports.</p></article>
+      <article class="promise" data-reveal><h3>Looks &amp; Motion (Shipped)</h3><p>294 effects, 229 transitions, .cube LUTs, HSL wheels, keyframe bezier curves, blend modes, masks, and animated titles.</p></article>
+      <article class="promise" data-reveal><h3>AI &amp; MCP (Beta)</h3><p>Local Ollama, llama.cpp, and LM Studio assistant with preview frame checks, BYOK cloud switch, and headless stdio MCP server.</p></article>
+      <article class="promise" data-reveal><h3>Coming Next (Planned)</h3><p>Direct microphone recording, full music stem separation (vocals, drums, bass), multi-camera sync angles, and scene cut detection.</p></article>
     </div>
 
-    <div style="margin-top:52px;">
+    <div style="margin-top:52px;display:flex;flex-wrap:wrap;gap:12px;">
       <a class="btn btn-primary" href="./index.html#download">Notify me on release</a>
-      <a class="btn btn-ghost" href="./" style="margin-left:10px;">← Back home</a>
+      <a class="btn btn-ghost" href="./features.html">Full Specifications →</a>
+      <a class="btn btn-ghost" href="./">← Back home</a>
     </div>
   </main>
 
-  <footer class="foot"><div class="wrap legal" style="margin-top:0;">© 2026 Framecut Studio · <a href="./">Home</a> · <a href="./features.html">Features</a></div></footer>
+  <footer class="foot"><div class="wrap legal" style="margin-top:0;">© 2026 Framecut Studio · <a href="./">Home</a> · <a href="./features.html">Features</a> · <a href="./sitemap.xml">Sitemap</a></div></footer>
   <script src="./app.js" defer></script>
-<a id="hb-badge" href="https://hatchable.com/?utm_source=badge&amp;utm_medium=app&amp;utm_content=framecut-ai-video" target="_blank" rel="noopener" style="position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom, 0px));z-index:2147483000;display:inline-flex;align-items:center;gap:6px;font:600 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#f5efe2;background:#1f1b14;padding:7px 11px 7px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.14);text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25);"><svg width="14" height="14" viewBox="51 70 410 410" aria-hidden="true" style="display:block;flex:none"><path d="M 256 80 C 160 80, 110 220, 110 320 C 110 420, 180 470, 256 470 C 332 470, 402 420, 402 320 C 402 220, 352 80, 256 80 Z" fill="#f5b840"/><path d="M 115 280 L 180 320 L 240 260 L 290 310 L 340 250 L 398 305" fill="none" stroke="#1f1b14" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/></svg>Built on Hatchable</a></body>
+</body>
 </html>

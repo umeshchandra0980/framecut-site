@@ -1,27 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MCP Video Editing Server — Automate Timelines with AI Agents | Framecut</title>
-  <meta name="description" content="Connect Claude, Cursor, or any MCP-compatible AI agent directly to video timelines. Framecut exposes headless stdio MCP editing tools with full undo safety.">
-  <meta name="keywords" content="MCP video editor, AI agent video editing, Model Context Protocol video, Claude video editing MCP, automated video editing agent, headless video editor">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://umeshchandra0980.github.io/framecut-site/mcp-video-agent">
+  <meta name="description" content="Connect Claude Desktop, Claude Code, Cursor, or any MCP AI agent directly to multi-track video timelines. Includes JSON setup configs, example prompts, undo safety, and MCP vs FFmpeg comparison.">
+  <meta name="keywords" content="MCP video editor, video editing MCP server, AI agent video editing, Claude video editing MCP, Cursor video MCP, Model Context Protocol video timeline, headless video editor">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://umeshchandra0980.github.io/framecut-site/mcp-video-agent.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="MCP Video Editing Server for AI Agents | Framecut">
-  <meta property="og:description" content="Anything the editor window does, an AI agent can do over stdio MCP—safely, locally, and undoably.">
-  <meta property="og:url" content="https://umeshchandra0980.github.io/framecut-site/mcp-video-agent">
+  <meta property="og:site_name" content="Framecut">
+  <meta property="og:title" content="MCP Video Editing Server — Automate Timelines with AI Agents | Framecut">
+  <meta property="og:description" content="Give Claude, Cursor, or custom AI agents real timeline tools over stdio MCP with single-turn undo and zero cloud uploads.">
+  <meta property="og:url" content="https://umeshchandra0980.github.io/framecut-site/mcp-video-agent.html">
   <meta property="og:image" content="https://umeshchandra0980.github.io/framecut-site/assets/broll.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="MCP Video Editing Server — Framecut">
-  <meta name="twitter:description" content="Automate cuts, titles, captions, and exports from AI agents using stdio MCP.">
+  <meta name="twitter:description" content="Connect AI agents to multi-track video timelines over stdio MCP with full undo safety.">
   <meta name="twitter:image" content="https://umeshchandra0980.github.io/framecut-site/assets/broll.webp">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="manifest" href="./site.webmanifest">
   <link rel="stylesheet" href="./theme.css">
+  <style>
+    .guide-prose { max-width: 780px; margin-top: 44px; display: grid; gap: 22px; color: var(--ink-2); font-size: 16.5px; line-height: 1.72; }
+    .guide-prose h2 { margin: 22px 0 0; font-family: var(--display); font-size: clamp(26px, 3.4vw, 36px); color: var(--ink); line-height: 1.12; letter-spacing: -0.03em; }
+    .guide-prose h3 { margin: 12px 0 0; font-family: var(--display); font-size: 20px; color: var(--ink); }
+    .guide-prose p, .guide-prose ul { margin: 0; }
+    .guide-prose ul { padding-left: 22px; display: grid; gap: 8px; }
+    .guide-prose code { font-family: var(--mono); font-size: 0.88em; padding: 2px 6px; border-radius: 6px; background: var(--paper-2); color: var(--ink); }
+    .guide-code { margin: 0; padding: 20px 22px; border-radius: 16px; background: var(--ink); color: #f5f5f2; font-family: var(--mono); font-size: 13.5px; line-height: 1.65; overflow-x: auto; box-shadow: var(--shadow); }
+    .guide-code .c { color: #8c94a3; }
+    .cmp-wrap { background: var(--card); border: 1px solid var(--line-2); border-radius: 18px; overflow-x: auto; box-shadow: var(--shadow); }
+    .cmp { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 14.5px; }
+    .cmp th, .cmp td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--line); }
+    .cmp th { font-family: var(--display); background: var(--paper-2); color: var(--ink); }
+    .cmp tr:last-child td { border-bottom: none; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .toc a { padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); font-size: 13px; text-decoration: none; color: var(--ink-2); }
+    .toc a:hover { border-color: var(--ink); color: var(--ink); }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -30,16 +47,42 @@
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Framecut", "item": "https://umeshchandra0980.github.io/framecut-site/" },
-          { "@type": "ListItem", "position": 2, "name": "MCP Video Agent", "item": "https://umeshchandra0980.github.io/framecut-site/mcp-video-agent" }
+          { "@type": "ListItem", "position": 2, "name": "MCP Video Agent Server", "item": "https://umeshchandra0980.github.io/framecut-site/mcp-video-agent.html" }
         ]
       },
       {
         "@type": "HowTo",
-        "name": "How to automate video editing with an MCP AI agent",
+        "name": "How to connect an AI agent to Framecut using MCP",
         "step": [
-          { "@type": "HowToStep", "name": "Start Framecut MCP server", "text": "Run framecut mcp or framecut mcp /path/to/project in your terminal to expose editing tools over stdio." },
-          { "@type": "HowToStep", "name": "Connect your MCP client", "text": "Register the command in Claude Desktop, Claude Code, Cursor, or any MCP-compatible agent runner." },
-          { "@type": "HowToStep", "name": "Review and undo safely", "text": "Open the project in the Framecut window to inspect cuts, tweak keyframes, or undo an agent turn in one click." }
+          { "@type": "HowToStep", "name": "Launch headless stdio MCP mode", "text": "Run framecut mcp or framecut mcp /path/to/project to expose structured video timeline tools over stdio with no GUI window required." },
+          { "@type": "HowToStep", "name": "Register the server in Claude or Cursor", "text": "Add the framecut mcp entry to your client mcpServers JSON configuration file." },
+          { "@type": "HowToStep", "name": "Give natural-language edit instructions", "text": "Ask your agent to inspect tracks, cut pauses, place titles, generate offline captions, and export 4K MP4." },
+          { "@type": "HowToStep", "name": "Review visually and undo in one click", "text": "Open the saved project file in the Framecut window to tweak keyframes or undo the full agent turn." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a video editing MCP server?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A video editing MCP server exposes structured editing actions—splitting clips, trimming gaps, adding captions, color grading, and exporting—over the Model Context Protocol so AI agents like Claude or Cursor can edit real timelines instead of writing brittle shell commands." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Framecut MCP better than raw FFmpeg shell scripts for AI agents?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes for interactive creative edits. FFmpeg is great for batch transcoding, while a timeline MCP server preserves editable tracks, keyframes, undo history, and visual frame previews so a human can finish the cut inside a real editor." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Framecut MCP upload my footage to the cloud?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The MCP server runs locally over stdio against project folders on your own disk. Raw footage never leaves your machine." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which AI coding agents work with stdio MCP video servers?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Any MCP-compatible client works, including Claude Desktop, Claude Code, Cursor, Windsurf, and custom Python or TypeScript agent harnesses using the official MCP SDK." }
+          }
         ]
       }
     ]
@@ -67,33 +110,95 @@
     <nav aria-label="Breadcrumb" style="font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-bottom:20px;">
       <a href="./" style="text-decoration:none;">Framecut</a> / <span>MCP Video Agent Server</span>
     </nav>
-    <p class="stage-badge"><i aria-hidden="true"></i>Model Context Protocol</p>
-    <h1 class="section-title" style="max-width:16ch;">Give AI agents a real <span class="sel">timeline</span>.</h1>
-    <p class="section-lede">Stop stitching brittle FFmpeg shell one-liners together. Framecut's built-in stdio MCP server lets any AI agent list projects, assemble tracks, trim pauses, place titles, generate captions, and export—using the exact same structured requests the desktop editor uses.</p>
+    <p class="stage-badge"><i aria-hidden="true"></i>Model Context Protocol · Guide</p>
+    <h1 class="section-title" style="max-width:17ch;">Give AI agents a real <span class="sel">timeline</span>.</h1>
+    <p class="section-lede">A practical guide to connecting Claude Desktop, Claude Code, Cursor, and custom AI agents to local multi-track video projects over stdio MCP—with editable tracks, frame inspection, and single-turn undo.</p>
 
-    <div class="way agent" style="margin-top:40px;">
-      <p class="who-tag">Quick Start · Headless CLI</p>
-      <h2 style="margin:0;font-family:var(--display);font-size:26px;">Launch over stdio in one command</h2>
-      <pre><code><span class="c"># Expose all Framecut projects to your MCP client</span>
+    <nav class="toc" aria-label="Table of contents">
+      <a href="#why-mcp">Why MCP over FFmpeg</a>
+      <a href="#setup">JSON setup config</a>
+      <a href="#prompts">Example agent workflows</a>
+      <a href="#comparison">MCP vs FFmpeg vs Cloud APIs</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <article class="guide-prose">
+      <h2 id="why-mcp">Why AI agents need a real timeline MCP server</h2>
+      <p>When developers ask an AI assistant to edit video today, most workflows fall back to one of two extremes: brittle <code>ffmpeg -filter_complex</code> strings that fail on escaping and timestamp drift, or closed cloud APIs that require uploading gigabytes of raw footage and paying per rendered minute.</p>
+      <p>Using the <strong>Model Context Protocol (MCP)</strong> over local stdio bridges the gap. Instead of baking a destructive final render on the first guess, the AI agent edits a structured multi-track project using the exact same edit operations as a human clicking inside the editor window.</p>
+      <ul>
+        <li><strong>Deterministic edits:</strong> Typed parameters replace complex filtergraph escaping, reducing silent sync bugs and broken audio fades.</li>
+        <li><strong>Human-in-the-loop safety:</strong> Every multi-step agent turn collapses into one undo checkpoint, so pressing <code>⌘Z</code> rolls back the entire turn cleanly.</li>
+        <li><strong>Zero upload latency:</strong> Project files and 4K ProRes, H.264, HEVC, or AV1 source clips stay strictly on your local disk.</li>
+        <li><strong>Visual frame inspection:</strong> Vision-capable agents can request small rendered frame previews at any timestamp to verify title legibility, safe margins, and color grades before moving on.</li>
+      </ul>
+
+      <h2 id="setup">Quick-start: Claude Desktop, Claude Code &amp; Cursor config</h2>
+      <p>Run Framecut's headless server directly over stdio to expose all local projects, or restrict access to a single workspace folder for tighter security:</p>
+      <pre class="guide-code"><code><span class="c"># Expose all local Framecut projects over stdio MCP</span>
 framecut mcp
 
-<span class="c"># Or scope safely to a single project folder</span>
+<span class="c"># Scope safely to a single client project folder</span>
 framecut mcp ~/Movies/LaunchDemo</code></pre>
-      <p style="margin:0;color:var(--ink-2);font-size:15px;">Every agent turn creates a clean undo step, so humans always stay in control when opening the project in the Framecut GUI.</p>
-    </div>
 
-    <div class="bento" style="padding:0;margin-top:32px;">
-      <article class="tile" data-reveal><div><h3>Built-in editing skills</h3><p>Automated captioning, pause removal, product demo assembly, motion graphics, and project initialization ready for agent workflows.</p></div></article>
-      <article class="tile" data-reveal><div><h3>Structured &amp; deterministic</h3><p>No fragile string-escaping bugs. Agents call typed timeline tools rather than guessing filtergraph flags.</p></div></article>
-    </div>
+      <p>Add the server entry below to your MCP client configuration file (<code>claude_desktop_config.json</code> or <code>.cursor/mcp.json</code>):</p>
+      <pre class="guide-code"><code>{
+  "mcpServers": {
+    "framecut": {
+      "command": "framecut",
+      "args": ["mcp", "/Users/you/Movies/LaunchDemo"]
+    }
+  }
+}</code></pre>
+      <p><strong>Security tip:</strong> Scoping the server to a single project directory guarantees the agent only inspects and modifies media explicitly placed inside that workspace.</p>
 
-    <section style="margin-top:60px;">
-      <h2 style="font-family:var(--display);font-size:clamp(26px,3.6vw,38px);margin:0 0 18px;letter-spacing:-0.03em;">Explore next</h2>
+      <h2 id="prompts">High-value AI agent video workflows</h2>
+      <p>Once connected, agents can chain repeatable post-production tasks that used to eat hours on every shoot:</p>
+      <ul>
+        <li><strong>First-pass rough cut:</strong> <em>"Inspect the interview track, cut silences longer than 1.2 seconds, ripple-close every gap, and place chapter markers at topic changes."</em></li>
+        <li><strong>Short-form caption pipeline:</strong> <em>"Transcribe the main voice track locally, highlight key nouns in electric lime, verify placement at 00:05 and 00:22, and export captions.srt beside the project."</em></li>
+        <li><strong>Product demo polish:</strong> <em>"Add a 1.08× push-in keyframe over the button click segment, lower background music by 12 dB under narration, and queue a clean 4K MP4 export with no watermark."</em></li>
+        <li><strong>Batch social variants:</strong> <em>"Duplicate the master sequence into 16:9, 9:16, and 1:1 timelines, reframe subjects into the center safe zone, and export all three."</em></li>
+      </ul>
+
+      <h2 id="comparison">MCP timeline editing vs raw FFmpeg vs cloud render APIs</h2>
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th>Workflow criterion</th>
+              <th>Timeline MCP (Framecut)</th>
+              <th>Raw FFmpeg CLI</th>
+              <th>Cloud Render API</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Editable tracks after AI finishes</td><td>Yes (full NLE project)</td><td>No (flat output file)</td><td>Rare / JSON spec only</td></tr>
+            <tr><td>Single-turn undo checkpoint</td><td>Yes</td><td>No</td><td>No</td></tr>
+            <tr><td>Footage leaves your computer</td><td>Never</td><td>Never</td><td>Yes (upload required)</td></tr>
+            <tr><td>Per-minute render fees</td><td>$0</td><td>$0</td><td>Usually billed / credit</td></tr>
+            <tr><td>Visual frame check by agent</td><td>Yes (preview frames)</td><td>Manual extra commands</td><td>Limited / async</td></tr>
+            <tr><td>Best use case</td><td>Real creative &amp; client edits</td><td>Bulk transcoding</td><td>Server-side templates</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>What is a video editing MCP server?</h3>
+      <p>It is a local or remote server implementing the Model Context Protocol that exposes typed editing actions—trim, split, title, caption, color grade, export—so AI agents can safely edit video timelines.</p>
+      <h3>Does Framecut MCP require an internet connection?</h3>
+      <p>No. Paired with a local model runner (like Ollama, llama.cpp, or LM Studio), the entire editing, captioning, and audio cleanup workflow runs offline.</p>
+      <h3>Can I inspect or tweak what the agent changed?</h3>
+      <p>Yes. Because edits land as normal clips, keyframes, and text layers on the timeline, you can open the project in the Framecut GUI at any moment, refine a single cut, or undo the entire turn.</p>
+    </article>
+
+    <section style="margin-top:64px;">
+      <h2 style="font-family:var(--display);font-size:clamp(26px,3.6vw,38px);margin:0 0 18px;letter-spacing:-0.03em;">Related Framecut guides</h2>
       <div class="promise-grid" style="margin-top:16px;">
-        <a class="promise" href="./ai-video-editor.html" style="text-decoration:none;"><h3>AI Video Editor →</h3><p>Prompt-driven editing inside the visual timeline.</p></a>
+        <a class="promise" href="./ai-video-editor.html" style="text-decoration:none;"><h3>AI Video Editor →</h3><p>Prompt-driven local editing with Ollama &amp; vision checks.</p></a>
+        <a class="promise" href="./auto-captions.html" style="text-decoration:none;"><h3>Offline Captions →</h3><p>Whisper &amp; Parakeet SRT subtitle generation.</p></a>
         <a class="promise" href="./local-video-editor.html" style="text-decoration:none;"><h3>Local-First Engine →</h3><p>Zero uploads with native hardware acceleration.</p></a>
-        <a class="promise" href="./auto-captions.html" style="text-decoration:none;"><h3>Auto Captions →</h3><p>Generate and style SRT subtitles offline.</p></a>
-        <a class="promise" href="./compare.html" style="text-decoration:none;"><h3>Compare Editors →</h3><p>Local-first MCP versus cloud SaaS tools.</p></a>
+        <a class="promise" href="./compare.html" style="text-decoration:none;"><h3>Compare Editors →</h3><p>Local-first studio vs cloud and freemium apps.</p></a>
       </div>
     </section>
 
@@ -103,7 +208,7 @@ framecut mcp ~/Movies/LaunchDemo</code></pre>
     </div>
   </main>
 
-  <footer class="foot"><div class="wrap legal" style="margin-top:0;">© 2026 Framecut Studio · <a href="./">Home</a> · <a href="./sitemap.xml">Sitemap</a></div></footer>
+  <footer class="foot"><div class="wrap legal" style="margin-top:0;">© 2026 Framecut Studio · <a href="./">Home</a> · <a href="./features.html">Features</a> · <a href="./sitemap.xml">Sitemap</a> · <a href="./llms.txt">llms.txt</a></div></footer>
   <script src="./app.js" defer></script>
-<a id="hb-badge" href="https://hatchable.com/?utm_source=badge&amp;utm_medium=app&amp;utm_content=framecut-ai-video" target="_blank" rel="noopener" style="position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom, 0px));z-index:2147483000;display:inline-flex;align-items:center;gap:6px;font:600 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#f5efe2;background:#1f1b14;padding:7px 11px 7px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.14);text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25);"><svg width="14" height="14" viewBox="51 70 410 410" aria-hidden="true" style="display:block;flex:none"><path d="M 256 80 C 160 80, 110 220, 110 320 C 110 420, 180 470, 256 470 C 332 470, 402 420, 402 320 C 402 220, 352 80, 256 80 Z" fill="#f5b840"/><path d="M 115 280 L 180 320 L 240 260 L 290 310 L 340 250 L 398 305" fill="none" stroke="#1f1b14" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/></svg>Built on Hatchable</a></body>
+</body>
 </html>

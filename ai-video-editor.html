@@ -1,27 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Video Editor — Edit Videos with Local Prompts | Framecut</title>
-  <meta name="description" content="Framecut is a free, local-first AI video editor. Describe trims, titles, captions, fades, and color grades in plain language while keeping raw footage on your own disk.">
-  <meta name="keywords" content="AI video editor, free AI video editor, prompt video editing, local AI video editor, Ollama video editor, private AI editing software">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://umeshchandra0980.github.io/framecut-site/ai-video-editor">
+  <title>Local-First AI Video Editor — Ollama, Vision Checks &amp; Undo | Framecut</title>
+  <meta name="description" content="Edit videos with plain-language AI prompts right on your own computer. Connect Ollama, llama.cpp, or LM Studio locally—or use your own API key—with visual frame checks and single-turn undo.">
+  <meta name="keywords" content="AI video editor, local AI video editor, Ollama video editor, LM Studio video editor, prompt video editing, private AI editing software, offline AI video editor">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://umeshchandra0980.github.io/framecut-site/ai-video-editor.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="AI Video Editor — Edit Videos with Local Prompts | Framecut">
-  <meta property="og:description" content="Describe edits in plain language, inspect every change on the timeline, and undo any turn with one click. Zero cloud uploads required.">
-  <meta property="og:url" content="https://umeshchandra0980.github.io/framecut-site/ai-video-editor">
+  <meta property="og:site_name" content="Framecut">
+  <meta property="og:title" content="Local-First AI Video Editor — Ollama, Vision Checks &amp; Undo | Framecut">
+  <meta property="og:description" content="Describe trims, titles, captions, fades, and color grades in plain language while keeping raw footage strictly on your disk.">
+  <meta property="og:url" content="https://umeshchandra0980.github.io/framecut-site/ai-video-editor.html">
   <meta property="og:image" content="https://umeshchandra0980.github.io/framecut-site/assets/hero.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI Video Editor — Framecut">
-  <meta name="twitter:description" content="Local-first AI video editing with plain-language prompts and single-turn undo.">
+  <meta name="twitter:title" content="Local-First AI Video Editor — Framecut">
+  <meta name="twitter:description" content="Prompt-driven video editing powered by local models with zero cloud uploads.">
   <meta name="twitter:image" content="https://umeshchandra0980.github.io/framecut-site/assets/hero.webp">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="manifest" href="./site.webmanifest">
   <link rel="stylesheet" href="./theme.css">
+  <style>
+    .guide-prose { max-width: 780px; margin-top: 44px; display: grid; gap: 22px; color: var(--ink-2); font-size: 16.5px; line-height: 1.72; }
+    .guide-prose h2 { margin: 22px 0 0; font-family: var(--display); font-size: clamp(26px, 3.4vw, 36px); color: var(--ink); line-height: 1.12; letter-spacing: -0.03em; }
+    .guide-prose p, .guide-prose ul { margin: 0; }
+    .guide-prose ul { padding-left: 22px; display: grid; gap: 8px; }
+    .guide-prose code { font-family: var(--mono); font-size: 0.88em; padding: 2px 6px; border-radius: 6px; background: var(--paper-2); color: var(--ink); }
+    .guide-code { margin: 0; padding: 20px 22px; border-radius: 16px; background: var(--ink); color: #f5f5f2; font-family: var(--mono); font-size: 13.5px; line-height: 1.65; overflow-x: auto; box-shadow: var(--shadow); }
+    .guide-code .c { color: #8c94a3; }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -30,7 +38,7 @@
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Framecut", "item": "https://umeshchandra0980.github.io/framecut-site/" },
-          { "@type": "ListItem", "position": 2, "name": "AI Video Editor", "item": "https://umeshchandra0980.github.io/framecut-site/ai-video-editor" }
+          { "@type": "ListItem", "position": 2, "name": "AI Video Editor", "item": "https://umeshchandra0980.github.io/framecut-site/ai-video-editor.html" }
         ]
       },
       {
@@ -39,12 +47,17 @@
           {
             "@type": "Question",
             "name": "Does an AI video editor have to upload my raw footage?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. Framecut connects to local model runners like Ollama, llama.cpp, or LM Studio by default, so prompts and footage stay on your computer." }
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Framecut connects to local model runners like Ollama, llama.cpp, or LM Studio by default, keeping prompts and raw footage on your own computer." }
           },
           {
             "@type": "Question",
             "name": "Can I undo edits made by the AI assistant?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every assistant change uses the same edit requests as manual timeline actions, and Undo turn reverses an entire prompt in one click." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every assistant change uses standard timeline edit requests, and Undo turn reverses an entire multi-step prompt in one click." }
+          },
+          {
+            "@type": "Question",
+            "name": "What local vision model works well for checking video frames?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Any OpenAI-compatible vision model running locally in Ollama or LM Studio works, allowing the assistant to inspect small preview frames and confirm title placement or color grade." }
           }
         ]
       }
@@ -75,7 +88,7 @@
     </nav>
     <p class="stage-badge"><i aria-hidden="true"></i>Local-First AI Editing</p>
     <h1 class="section-title" style="max-width:16ch;">An AI video editor that stays <span class="sel">on your desk</span>.</h1>
-    <p class="section-lede">Most AI editors force you to upload gigabytes of footage to a remote queue and trap you inside a black-box render. Framecut puts an AI assistant directly inside a real multi-track timeline so every cut stays editable, reversible, and private.</p>
+    <p class="section-lede">Most AI editors force you to upload gigabytes of footage to a remote queue and trap you inside a black-box render. Framecut puts an assistant directly inside a real multi-track timeline so every cut stays editable, reversible, and private.</p>
 
     <div class="bento" style="padding:0;margin-top:44px;">
       <article class="tile" data-reveal><div><h3>Plain-language timeline edits</h3><p>Ask to trim silent intros, add kinetic titles, apply LUTs, fade music out, or reorganize B-roll. Every command produces standard clips you can drag by hand.</p></div></article>
@@ -83,6 +96,30 @@
       <article class="tile" data-reveal><div><h3>Local by default, cloud optional</h3><p>Run completely offline with Ollama, LM Studio, or llama.cpp—or paste your own API key when you want a cloud frontier model. Framecut always asks before sending data out.</p></div></article>
       <article class="tile" data-reveal><div><h3>One-click Undo turn</h3><p>Never lose an hour of work to a bad prompt. Every multi-step edit the assistant performs collapses cleanly into one undo checkpoint.</p></div></article>
     </div>
+
+    <article class="guide-prose">
+      <h2>How to run Framecut's AI assistant locally with Ollama</h2>
+      <p>Because Framecut uses standard OpenAI-compatible local endpoints, you keep zero-cost, offline editing with full control over which model powers your studio:</p>
+      <pre class="guide-code"><code><span class="c"># 1. Pull a vision-capable local model</span>
+ollama pull qwen2.5vl:7b
+ollama serve
+
+<span class="c"># 2. Point Framecut › Settings › Assistant to localhost</span>
+Endpoint: http://localhost:11434/v1
+Model:    qwen2.5vl:7b</code></pre>
+      <p>No cloud credits, no rate-limit surprises during tight client deadlines, and no risk of unreleased product footage leaking into third-party logs.</p>
+
+      <h2>Prompt recipes editors use every day</h2>
+      <ul>
+        <li><strong>Clean talking-head intro:</strong> <em>"Trim the first 2.4 seconds before I start speaking, fade the audio in over 0.2s, and center the subject at 106% scale."</em></li>
+        <li><strong>Instant branded look:</strong> <em>"Apply a warm 35mm contrast grade across clips 1 to 4 while protecting skin tones."</em></li>
+        <li><strong>Readable captions on social:</strong> <em>"Generate English captions locally, break lines at 4 words max, and highlight key terms in electric lime."</em></li>
+        <li><strong>Safe export handoff:</strong> <em>"Normalize dialogue loudness to -14 LUFS, fade music out over the last 3 seconds, and queue a 4K H.264 MP4 with no watermark."</em></li>
+      </ul>
+
+      <h2>Why hybrid local + BYOK beats credit subscriptions</h2>
+      <p>Everyday cuts—removing pauses, adding titles, adjusting volume, placing captions—run instantaneously on modern laptops and desktops with local models. When you occasionally want deeper creative reasoning, switch on <strong>Cloud model</strong> with your own API key so you only pay provider wholesale cost instead of a recurring markup subscription.</p>
+    </article>
 
     <section style="margin-top:64px;">
       <h2 style="font-family:var(--display);font-size:clamp(28px,4vw,42px);margin:0 0 18px;letter-spacing:-0.03em;">Related Framecut guides</h2>
@@ -100,7 +137,7 @@
     </div>
   </main>
 
-  <footer class="foot"><div class="wrap legal" style="margin-top:0;">© 2026 Framecut Studio · <a href="./">Home</a> · <a href="./features.html">Features</a> · <a href="./sitemap.xml">Sitemap</a></div></footer>
+  <footer class="foot"><div class="wrap legal" style="margin-top:0;">© 2026 Framecut Studio · <a href="./">Home</a> · <a href="./features.html">Features</a> · <a href="./sitemap.xml">Sitemap</a> · <a href="./llms.txt">llms.txt</a></div></footer>
   <script src="./app.js" defer></script>
-<a id="hb-badge" href="https://hatchable.com/?utm_source=badge&amp;utm_medium=app&amp;utm_content=framecut-ai-video" target="_blank" rel="noopener" style="position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom, 0px));z-index:2147483000;display:inline-flex;align-items:center;gap:6px;font:600 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#f5efe2;background:#1f1b14;padding:7px 11px 7px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.14);text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25);"><svg width="14" height="14" viewBox="51 70 410 410" aria-hidden="true" style="display:block;flex:none"><path d="M 256 80 C 160 80, 110 220, 110 320 C 110 420, 180 470, 256 470 C 332 470, 402 420, 402 320 C 402 220, 352 80, 256 80 Z" fill="#f5b840"/><path d="M 115 280 L 180 320 L 240 260 L 290 310 L 340 250 L 398 305" fill="none" stroke="#1f1b14" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/></svg>Built on Hatchable</a></body>
+</body>
 </html>
