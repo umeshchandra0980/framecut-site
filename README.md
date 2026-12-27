@@ -1,6 +1,7 @@
 # Framecut — Local-First AI Video Editor
 
 **Live Website:** [https://umeshchandra0980.github.io/framecut-site/](https://umeshchandra0980.github.io/framecut-site/)
+**Live Video Editor App (Mobile & Desktop PWA):** [https://umeshchandra0980.github.io/framecut-site/studio/](https://umeshchandra0980.github.io/framecut-site/studio/)
 
 Framecut is a free, local-first multi-track video editor built for filmmakers, creators, and AI agents. Cut manually on a responsive timeline, grade with `.cube` LUTs and 294 effects, generate offline captions, or drive timelines over stdio MCP — with zero accounts, zero watermarks, and zero footage uploads.
 

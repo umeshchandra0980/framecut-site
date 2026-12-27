@@ -1,0 +1,19 @@
+{
+  "name": "Framecut Studio — Video Editor",
+  "short_name": "Framecut",
+  "description": "Free, private, mobile-ready browser video editor. Cut, trim, add captions, grades, transitions, and export with zero watermarks or uploads.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#111113",
+  "theme_color": "#1c1c1c",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

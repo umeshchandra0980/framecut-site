@@ -10,6 +10,7 @@
 - AI Agent Automation: Headless stdio MCP server (`framecut mcp`) exposing timeline edits with single-turn undo
 
 ## Pages
+- [Framecut Studio Web App](https://umeshchandra0980.github.io/framecut-site/studio/): Free, installable PWA video editor for iPhone, Android, and desktop. Cut, trim, add captions, grades, transitions, 9:16/16:9 aspect ratios, and export locally with zero watermarks.
 - [Home](https://umeshchandra0980.github.io/framecut-site/): Overview, interactive editor monitor, filmstrip showcase, zoomable tour, and early access.
 - [AI Video Editor](https://umeshchandra0980.github.io/framecut-site/ai-video-editor): Edit videos with plain-language prompts using local models (Ollama, llama.cpp, LM Studio) or optional BYOK cloud keys.
 - [MCP Video Agent Server](https://umeshchandra0980.github.io/framecut-site/mcp-video-agent): Connect Claude, Cursor, or custom AI agents to Framecut timelines over stdio MCP.
